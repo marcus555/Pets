@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: PetStore
+
+server:
+  port: 8080
+
+app:
+  openapi:
+    version: 0.0.1
+    description: REST API for Swagger Petstore integration
+
+petstore:
+  base-url: https://petstore.swagger.io/v2
+  connect-timeout: 5s
+  read-timeout: 10s
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

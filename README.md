@@ -308,6 +308,54 @@ Esta decisión me permitió mantener la solución más simple sin perder moderni
 
 ---
 
+# Estrategia de Mapping
+
+Analicé la posibilidad de utilizar frameworks de mapeo como:
+
+* MapStruct
+* ModelMapper
+* Dozer
+
+Sin embargo, decidí mantener mappers manuales para este ejercicio.
+
+## Motivos
+
+Los mapeos requeridos actualmente son pequeños, explícitos y fáciles de mantener manualmente.
+
+Por esa razón consideré que incorporar un framework adicional habría introducido:
+
+* dependencias innecesarias
+* complejidad adicional
+* mayor acoplamiento técnico
+* abstracciones poco justificadas para el alcance actual
+
+Asimismo, los mapeos manuales permiten visualizar de forma inmediata el flujo y transformación de datos entre:
+
+* contratos externos
+* modelos internos
+* contratos públicos de respuesta
+
+sin necesidad de generación automática de código ni configuraciones adicionales.
+
+En escenarios con:
+
+* dominios más grandes
+* múltiples microservicios
+* gran cantidad de DTOs
+* transformaciones complejas
+
+probablemente habría considerado utilizar `MapStruct`, debido a su enfoque compile-time y buena integración con el ecosistema Spring moderno.
+
+Sin embargo, para este caso decidí priorizar:
+
+* claridad
+* simplicidad
+* legibilidad inmediata
+* reducción de dependencias innecesarias
+
+
+---
+
 # Swagger / OpenAPI
 
 Aunque Swagger no era un requerimiento explícito, decidí incluir OpenAPI debido a que considero que actualmente forma parte de las buenas prácticas modernas para APIs REST.
@@ -318,6 +366,40 @@ Beneficios:
 * facilidad de pruebas
 * claridad de contratos REST
 * mejor experiencia para consumidores del API
+
+## Acceso local a Swagger
+
+Con la aplicación ejecutándose localmente:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+El documento OpenAPI JSON queda disponible en:
+
+```text
+http://localhost:8080/api-docs
+```
+
+## Ejemplos curl / Postman
+
+### Consultar mascota
+
+```bash
+curl --location 'http://localhost:8080/api/pet/10000023'
+```
+
+### Crear mascota
+
+```bash
+curl --location 'http://localhost:8080/api/pet' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "id": 10000023,
+    "status": "available",
+    "name": "testingPet1"
+  }'
+```
 
 ---
 
@@ -353,6 +435,34 @@ Durante el desarrollo prioricé:
 * claridad arquitectónica
 
 Mi intención fue modelar una solución cercana a escenarios reales de producción y no únicamente cumplir el requerimiento funcional mínimo.
+
+## Quality Gates
+
+El proyecto incluye verificaciones locales con:
+
+* Checkstyle
+* PMD
+* SpotBugs
+
+Para ejecutar pruebas y análisis estático:
+
+```bash
+./gradlew check
+```
+
+En Windows:
+
+```bash
+.\gradlew.bat check
+```
+
+Reportes generados:
+
+```text
+build/reports/checkstyle/
+build/reports/pmd/
+build/reports/spotbugs/
+```
 
 ---
 
