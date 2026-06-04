@@ -308,6 +308,54 @@ Esta decisión me permitió mantener la solución más simple sin perder moderni
 
 ---
 
+# Estrategia de Mapping
+
+Analicé la posibilidad de utilizar frameworks de mapeo como:
+
+* MapStruct
+* ModelMapper
+* Dozer
+
+Sin embargo, decidí mantener mappers manuales para este ejercicio.
+
+## Motivos
+
+Los mapeos requeridos actualmente son pequeños, explícitos y fáciles de mantener manualmente.
+
+Por esa razón consideré que incorporar un framework adicional habría introducido:
+
+* dependencias innecesarias
+* complejidad adicional
+* mayor acoplamiento técnico
+* abstracciones poco justificadas para el alcance actual
+
+Asimismo, los mapeos manuales permiten visualizar de forma inmediata el flujo y transformación de datos entre:
+
+* contratos externos
+* modelos internos
+* contratos públicos de respuesta
+
+sin necesidad de generación automática de código ni configuraciones adicionales.
+
+En escenarios con:
+
+* dominios más grandes
+* múltiples microservicios
+* gran cantidad de DTOs
+* transformaciones complejas
+
+probablemente habría considerado utilizar `MapStruct`, debido a su enfoque compile-time y buena integración con el ecosistema Spring moderno.
+
+Sin embargo, para este caso decidí priorizar:
+
+* claridad
+* simplicidad
+* legibilidad inmediata
+* reducción de dependencias innecesarias
+
+
+---
+
 # Swagger / OpenAPI
 
 Aunque Swagger no era un requerimiento explícito, decidí incluir OpenAPI debido a que considero que actualmente forma parte de las buenas prácticas modernas para APIs REST.
