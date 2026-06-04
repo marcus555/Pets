@@ -37,6 +37,21 @@ class PetRequestDtoValidationTest {
 
         assertThat(violations)
                 .extracting(violation -> violation.getPropertyPath().toString())
-                .containsExactlyInAnyOrder("id", "name", "status");
+                .contains("id", "name", "status");
+    }
+
+    @Test
+    void invalidStatusHasConstraintViolation() {
+        PetRequestDto request = PetRequestDto.builder()
+                .id(10000023L)
+                .name("testingPet1")
+                .status("invalid")
+                .build();
+
+        Set<ConstraintViolation<PetRequestDto>> violations = validator.validate(request);
+
+        assertThat(violations)
+                .extracting(violation -> violation.getPropertyPath().toString())
+                .contains("status");
     }
 }

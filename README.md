@@ -367,6 +367,40 @@ Beneficios:
 * claridad de contratos REST
 * mejor experiencia para consumidores del API
 
+## Acceso local a Swagger
+
+Con la aplicación ejecutándose localmente:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+El documento OpenAPI JSON queda disponible en:
+
+```text
+http://localhost:8080/api-docs
+```
+
+## Ejemplos curl / Postman
+
+### Consultar mascota
+
+```bash
+curl --location 'http://localhost:8080/api/pet/10000023'
+```
+
+### Crear mascota
+
+```bash
+curl --location 'http://localhost:8080/api/pet' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "id": 10000023,
+    "status": "available",
+    "name": "testingPet1"
+  }'
+```
+
 ---
 
 # Validaciones

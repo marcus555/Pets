@@ -109,4 +109,12 @@ public class PetControllerTest {
 
         verify(petService).getPetById(999L);
     }
+
+    @Test
+    void getPetByIdReturnsBadRequestWhenPathVariableIsInvalid() throws Exception {
+        mockMvc.perform(get("/api/pet/{petId}", 0L))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.path").value("/api/pet/0"));
+    }
 }
