@@ -18,6 +18,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.marcosmachorro.techtest.petsapi.business.service.PetService;
+import com.marcosmachorro.techtest.petsapi.common.exception.PetNotFoundException;
 import com.marcosmachorro.techtest.petsapi.data.dto.request.PetRequestDto;
 import com.marcosmachorro.techtest.petsapi.data.dto.response.PetCreatedResponseDto;
 import com.marcosmachorro.techtest.petsapi.data.dto.response.PetResponseDto;
@@ -94,5 +95,18 @@ public class PetControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.path").value("/api/pet"));
+    }
+
+    @Test
+    void getPetByIdReturnsNotFoundWhenPetDoesNotExist() throws Exception {
+        when(petService.getPetById(999L)).thenThrow(new PetNotFoundException("Pet not found with id: 999"));
+
+        mockMvc.perform(get("/api/pet/{petId}", 999L))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("Pet not found with id: 999"))
+                .andExpect(jsonPath("$.path").value("/api/pet/999"));
+
+        verify(petService).getPetById(999L);
     }
 }
