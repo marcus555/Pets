@@ -11,12 +11,16 @@ import org.springframework.context.annotation.Configuration;
 public class OpenApiConfig {
 
     @Bean
-    public OpenAPI petStoreOpenApi(@Value("${spring.application.name}") String applicationName) {
+    public OpenAPI petStoreOpenApi(
+            @Value("${spring.application.name}") String applicationName,
+            @Value("${app.openapi.version}") String apiVersion,
+            @Value("${app.openapi.description}") String apiDescription) {
+
         return new OpenAPI()
                 .info(new Info()
                         .title(applicationName + " API")
-                        .version("0.0.1")
-                        .description("REST API for Swagger Petstore integration"))
+                        .version(apiVersion)
+                        .description(apiDescription))
                 .addServersItem(new Server()
                         .url("/")
                         .description("Local API server"));
