@@ -24,7 +24,7 @@ import com.marcosmachorro.techtest.petsapi.data.dto.response.PetCreatedResponseD
 import com.marcosmachorro.techtest.petsapi.data.dto.response.PetResponseDto;
 
 @WebMvcTest(PetController.class)
-public class PetControllerTest {
+class PetControllerTest {
 
     @Autowired
     private MockMvc mockMvc;

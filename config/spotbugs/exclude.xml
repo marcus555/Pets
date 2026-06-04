@@ -5,4 +5,8 @@
         <Field name="petstoreRestClient"/>
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
+    <Match>
+        <Class name="~com\.marcosmachorro\.techtest\.petsapi\.data\.dto\.external\.PetstorePetDto.*"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
 </FindBugsFilter>

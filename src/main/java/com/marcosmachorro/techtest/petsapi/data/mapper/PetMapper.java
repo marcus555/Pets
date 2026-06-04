@@ -1,6 +1,7 @@
 package com.marcosmachorro.techtest.petsapi.data.mapper;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 import org.springframework.stereotype.Component;
 
@@ -17,6 +18,7 @@ public class PetMapper {
         return PetstorePetDto.builder()
                 .id(request.getId())
                 .name(request.getName())
+                .photoUrls(List.of())
                 .status(request.getStatus())
                 .build();
     }

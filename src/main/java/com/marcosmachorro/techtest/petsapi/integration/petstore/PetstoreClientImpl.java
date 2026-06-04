@@ -17,6 +17,7 @@ import com.marcosmachorro.techtest.petsapi.data.dto.external.PetstorePetDto;
 @RequiredArgsConstructor
 public class PetstoreClientImpl implements PetstoreClient {
 
+    @SuppressWarnings("java:S1075")
     private static final String PET_BY_ID_PATH = "/pet/{petId}";
     private static final String PET_PATH = "/pet";
 

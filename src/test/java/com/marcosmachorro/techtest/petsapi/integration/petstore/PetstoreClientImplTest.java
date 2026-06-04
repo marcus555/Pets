@@ -12,6 +12,8 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -44,7 +46,20 @@ class PetstoreClientImplTest {
                 .andRespond(withSuccess("""
                         {
                           "id": 10000023,
+                          "category": {
+                            "id": 1,
+                            "name": "dogs"
+                          },
                           "name": "testingPet",
+                          "photoUrls": [
+                            "https://example.com/testing-pet.jpg"
+                          ],
+                          "tags": [
+                            {
+                              "id": 10,
+                              "name": "friendly"
+                            }
+                          ],
                           "status": "available"
                         }
                         """, MediaType.APPLICATION_JSON));
@@ -52,7 +67,13 @@ class PetstoreClientImplTest {
         PetstorePetDto externalPet = petstoreClient.getPetById(10000023L);
 
         assertThat(externalPet.getId()).isEqualTo(10000023L);
+        assertThat(externalPet.getCategory().getId()).isEqualTo(1L);
+        assertThat(externalPet.getCategory().getName()).isEqualTo("dogs");
         assertThat(externalPet.getName()).isEqualTo("testingPet");
+        assertThat(externalPet.getPhotoUrls()).containsExactly("https://example.com/testing-pet.jpg");
+        assertThat(externalPet.getTags()).hasSize(1);
+        assertThat(externalPet.getTags().get(0).getId()).isEqualTo(10L);
+        assertThat(externalPet.getTags().get(0).getName()).isEqualTo("friendly");
         assertThat(externalPet.getStatus()).isEqualTo("available");
         mockRestServiceServer.verify();
     }
@@ -62,6 +83,7 @@ class PetstoreClientImplTest {
         PetstorePetDto petstorePet = PetstorePetDto.builder()
                 .id(10000023L)
                 .name("testingPet1")
+                .photoUrls(List.of())
                 .status("available")
                 .build();
 
@@ -71,6 +93,7 @@ class PetstoreClientImplTest {
                         {
                           "id": 10000023,
                           "name": "testingPet1",
+                          "photoUrls": [],
                           "status": "available"
                         }
                         """))
@@ -108,6 +131,7 @@ class PetstoreClientImplTest {
         PetstorePetDto petstorePet = PetstorePetDto.builder()
                 .id(10000023L)
                 .name("testingPet1")
+                .photoUrls(List.of())
                 .status("available")
                 .build();
 

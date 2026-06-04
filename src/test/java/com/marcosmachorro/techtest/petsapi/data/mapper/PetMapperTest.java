@@ -28,6 +28,7 @@ class PetMapperTest {
 
         assertThat(externalPet.getId()).isEqualTo(10000023L);
         assertThat(externalPet.getName()).isEqualTo("testingPet1");
+        assertThat(externalPet.getPhotoUrls()).isEmpty();
         assertThat(externalPet.getStatus()).isEqualTo("available");
     }
 

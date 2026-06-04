@@ -29,6 +29,8 @@ public class PetServiceImpl implements PetService {
         log.info("Getting pet by id: {}", petId);
 
         PetstorePetDto externalPet = petstoreClient.getPetById(petId);
+        log.info("Petstore response received: {}", externalPet);
+
         PetModel petModel = petMapper.toPetModel(externalPet);
 
         log.info("Pet found with id: {}", petModel.getId());
@@ -41,6 +43,7 @@ public class PetServiceImpl implements PetService {
 
         PetstorePetDto petstorePet = petMapper.toPetstorePetDto(request);
         PetstorePetDto createdPet = petstoreClient.createPet(petstorePet);
+        log.info("Petstore create response received: {}", createdPet);
 
         String transactionId = UUID.randomUUID().toString();
         OffsetDateTime dateCreated = OffsetDateTime.now();

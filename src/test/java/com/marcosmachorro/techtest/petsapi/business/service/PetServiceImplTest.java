@@ -19,7 +19,7 @@ import com.marcosmachorro.techtest.petsapi.data.dto.response.PetResponseDto;
 import com.marcosmachorro.techtest.petsapi.data.mapper.PetMapper;
 import com.marcosmachorro.techtest.petsapi.integration.petstore.PetstoreClient;
 
-public class PetServiceImplTest {
+class PetServiceImplTest {
 
     private PetstoreClient petstoreClient;
     private PetService petService;
@@ -80,6 +80,6 @@ public class PetServiceImplTest {
     }
 
     private void assertThatCodeIsUuid(String transactionId) {
-        assertThat(UUID.fromString(transactionId).toString()).isEqualTo(transactionId);
+        assertThat(UUID.fromString(transactionId)).hasToString(transactionId);
     }
 }

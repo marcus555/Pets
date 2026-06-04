@@ -153,7 +153,7 @@ Clase:
 PetstorePetDto
 ```
 
-Representa el contrato mínimo utilizado de Swagger Petstore.
+Representa el contrato utilizado de Swagger Petstore.
 
 Endpoints externos relacionados:
 
@@ -162,25 +162,59 @@ GET https://petstore.swagger.io/v2/pet/{petId}
 POST https://petstore.swagger.io/v2/pet
 ```
 
-Contrato mínimo esperado:
+Contrato esperado:
 
 ```json
 {
   "id": 10000023,
+  "category": {
+    "id": 1,
+    "name": "dogs"
+  },
   "name": "testingPet",
+  "photoUrls": [
+    "https://example.com/testing-pet.jpg"
+  ],
+  "tags": [
+    {
+      "id": 10,
+      "name": "friendly"
+    }
+  ],
   "status": "available"
 }
 ```
 
 Campos esperados:
 
-| Campo    | Tipo Java | Requerido |
-| -------- | --------- | --------: |
-| `id`     | `Long`    |        Sí |
-| `name`   | `String`  |        Sí |
-| `status` | `String`  |        Sí |
+| Campo       | Tipo Java      | Requerido |
+| ----------- | -------------- | --------: |
+| `id`        | `Long`         |        No |
+| `category`  | `Category`     |        No |
+| `name`      | `String`       |        Sí |
+| `photoUrls` | `List<String>` |        Sí |
+| `tags`      | `List<Tag>`    |        No |
+| `status`    | `String`       |        No |
 
-Nota: Swagger Petstore puede manejar campos adicionales como `category`, `photoUrls` o `tags`; sin embargo, para este ejercicio solo se modelan los campos realmente utilizados por la API local.
+## Category
+
+Representa la categoria externa de Swagger Petstore.
+
+| Campo  | Tipo Java | Requerido |
+| ------ | --------- | --------: |
+| `id`   | `Long`    |        No |
+| `name` | `String`  |        No |
+
+## Tag
+
+Representa una etiqueta externa de Swagger Petstore.
+
+| Campo  | Tipo Java | Requerido |
+| ------ | --------- | --------: |
+| `id`   | `Long`    |        No |
+| `name` | `String`  |        No |
+
+Nota: La API local sigue exponiendo un contrato publico reducido. Los campos externos adicionales se conservan en `PetstorePetDto`, pero no se exponen en `PetResponseDto` mientras el contrato publico local siga siendo minimo.
 
 ---
 
