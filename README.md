@@ -436,6 +436,34 @@ Durante el desarrollo prioricé:
 
 Mi intención fue modelar una solución cercana a escenarios reales de producción y no únicamente cumplir el requerimiento funcional mínimo.
 
+## Quality Gates
+
+El proyecto incluye verificaciones locales con:
+
+* Checkstyle
+* PMD
+* SpotBugs
+
+Para ejecutar pruebas y análisis estático:
+
+```bash
+./gradlew check
+```
+
+En Windows:
+
+```bash
+.\gradlew.bat check
+```
+
+Reportes generados:
+
+```text
+build/reports/checkstyle/
+build/reports/pmd/
+build/reports/spotbugs/
+```
+
 ---
 
 # Reflexión Final
