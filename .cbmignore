@@ -1,0 +1,24 @@
+# Codebase Memory MCP ignore rules.
+# Keep generated Gradle and IDE artifacts out of the graph.
+
+.gradle/
+.idea/
+.vscode/
+build/
+out/
+dist/
+target/
+
+**/build/
+**/out/
+**/dist/
+**/target/
+
+bin/
+**/bin/
+
+*.class
+*.jar
+*.war
+*.ear
+*.log
