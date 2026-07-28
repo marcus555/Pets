@@ -1,3 +1,9 @@
+---
+title: pet-api-contracts
+type: note
+permalink: pets-docs/contracts/pet-api-contracts
+---
+
 # Pet API Data Contracts
 
 Este documento define los contratos de datos esperados para la implementación de la API local y su integración con Swagger Petstore.

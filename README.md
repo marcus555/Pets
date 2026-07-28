@@ -401,6 +401,24 @@ curl --location 'http://localhost:8080/api/pet' \
   }'
 ```
 
+### Consultar dueño
+
+```bash
+curl --location 'http://localhost:8080/api/owners/1'
+```
+
+### Crear dueño
+
+```bash
+curl --location 'http://localhost:8080/api/owners' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "name": "Jane Doe",
+    "email": "jane.doe@example.com",
+    "phone": "+525512345678"
+  }'
+```
+
 ---
 
 # Validaciones
@@ -421,6 +439,29 @@ Sin embargo decidí no implementar seguridad completa debido a que:
 * podría introducir complejidad artificial
 
 Aun así, la arquitectura fue diseñada considerando que Spring Security podría integrarse posteriormente sin afectar significativamente la estructura del proyecto.
+
+---
+
+# Persistencia
+
+Se agregó una conexión local a PostgreSQL para demostrar un flujo simple con persistencia propia.
+
+La configuración usa variables de entorno para no fijar credenciales sensibles en el código:
+
+```yaml
+SPRING_DATASOURCE_URL
+SPRING_DATASOURCE_USERNAME
+SPRING_DATASOURCE_PASSWORD
+```
+
+El ejemplo persistido actualmente es el registro y consulta de dueños de mascotas mediante:
+
+```text
+POST /api/owners
+GET /api/owners/{ownerId}
+```
+
+En tests se utiliza H2 en memoria para mantener el build independiente de una base de datos local.
 
 ---
 
