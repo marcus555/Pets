@@ -1,6 +1,18 @@
 spring:
   application:
     name: PetStore
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/pets}
+    username: ${SPRING_DATASOURCE_USERNAME:pets_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:pets_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
 
 server:
   port: 8080

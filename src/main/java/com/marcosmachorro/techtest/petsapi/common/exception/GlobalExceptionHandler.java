@@ -25,6 +25,14 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request);
     }
 
+    @ExceptionHandler(OwnerNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleOwnerNotFoundException(
+            OwnerNotFoundException exception,
+            HttpServletRequest request) {
+
+        return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request);
+    }
+
     @ExceptionHandler(ExternalServiceException.class)
     public ResponseEntity<ErrorResponseDto> handleExternalServiceException(
             ExternalServiceException exception,
